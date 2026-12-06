@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | Ātmanya Yoga</title>
+  <meta name="description" content="Sign in to your Ātmanya Yoga account to view your profile, registration, payment details and class information.">
+  <link rel="icon" type="image/jpeg" href="assets/brand/atmanya-yoga-logo-2.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem("atmanya-theme");var d=t||(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",d);}catch(e){}})();</script>
+  <link rel="stylesheet" href="css/style.css?v=16">
+</head>
+<body data-member-page="login">
+  <div class="quote-ribbon" aria-label="Yoga quotes">
+    <div class="quote-ribbon__track">
+      <span><i>&#10022;</i> "Yoga is the journey of the self, through the self, to the self." &mdash; Bhagavad Gita</span>
+      <span><i>&#10022;</i> "Yoga is the stilling of the changing states of the mind." &mdash; Patanjali</span>
+      <span><i>&#10022;</i> "The mind is everything. What you think, you become." &mdash; Buddha</span>
+      <span><i>&#10022;</i> "Peace comes from within. Do not seek it without." &mdash; Buddha</span>
+      <span><i>&#10022;</i> "Breathe in calm, breathe out tension."</span>
+      <span><i>&#10022;</i> "Practise with patience; the results will follow in time." &mdash; Patanjali</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Home"><img src="assets/brand/atmanya-yoga-logo-clear.png" alt="Atmanya Yoga" class="brand-logo"></a>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="teacher.html">Meet the Teacher</a>
+        <a href="courses.html">Classes</a>
+        <a href="membership.html">Membership</a>
+        <a href="virtual-session.html">5-Min Practice</a>
+        <a href="resources.html">Resources</a>
+        <a href="contact.html">Contact</a>
+        <a href="signup.html">Sign Up</a>
+        <a href="account.html" class="active">My Account</a>
+      </nav>
+      <div class="lang-switch"><label class="sr-only" for="langSelect">Language</label><select id="langSelect" class="lang-select" aria-label="Select language"><option value="en">EN</option><option value="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</option><option value="fr">Fran&#231;ais</option></select></div>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container" style="max-width: 560px;">
+        <div class="section-head">
+          <span class="eyebrow">Member account</span>
+          <h1>Sign in</h1>
+          <p>Welcome back. Sign in to view your profile, registration, payment details and class information.</p>
+        </div>
+        <div class="card">
+          <form id="loginForm" class="form-grid" novalidate>
+            <div class="field field--full">
+              <label for="email">Email <span class="required">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+            <div class="field field--full">
+              <label for="password">Password <span class="required">*</span></label>
+              <input type="password" id="password" name="password" autocomplete="current-password" required>
+            </div>
+            <div class="field field--full">
+              <button type="submit" class="btn btn--primary btn--block">Sign in</button>
+            </div>
+          </form>
+          <div id="loginMessage" class="form-confirm" role="status" aria-live="polite"></div>
+          <p style="margin-top: 18px; text-align: center;">New here? <a href="signup.html">Create an account</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><img src="assets/brand/atmanya-yoga-logo-clear.png" alt="Atmanya Yoga" class="brand-logo brand-logo--footer"></div>
+          <p style="color: rgba(246,239,227,0.85);">Movement to Stillness.</p>
+          <p>Traditional Hatha Yoga | yama | niyama | &#257;sana | pr&#257;&#7751;&#257;y&#257;ma | praty&#257;h&#257;ra | dh&#257;ra&#7751;&#257; | dhy&#257;na | sam&#257;dhi</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="teacher.html">Meet the Teacher</a></li>
+            <li><a href="courses.html">Classes</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="virtual-session.html">5-Min Practice</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+            <li><a href="account.html">My Account</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-conditions.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="social-links">
+          <a class="social-link" href="https://www.instagram.com/atmanya_yoga?srtk=a21jdXFrNmxhMHBm&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+          <a class="social-link" href="https://www.facebook.com/share/1AS5yruxhL/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5H17V3.6c-.3 0-1.3-.13-2.45-.13-2.43 0-4.1 1.48-4.1 4.2v2.23H7.75V13h2.7v8h3.05z"/></svg></a>
+          <button type="button" class="social-link email-trigger" data-email-form aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.4l9 6.2 9-6.2V7H3zm18 10V9.8l-8.4 5.8a1 1 0 0 1-1.2 0L3 9.8V17h18z"/></svg></button>
+        </div>
+        <p class="footer-copy">&copy; <span id="year"></span> Ātmanya Yoga. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/i18n-data.js?v=28"></script>
+  <script src="js/translate.js?v=10"></script>
+  <script src="js/assistant.js?v=10"></script>
+  <script src="js/email-form.js?v=4"></script>
+  <script src="js/main.js?v=14"></script>
+  <script src="js/members.js?v=1"></script>
+</body>
+</html>
