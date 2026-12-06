@@ -27,6 +27,7 @@
     form.querySelector('[data-label=subject]').textContent = t('emailSubject', 'Subject');
     form.querySelector('[data-label=message]').textContent = t('emailMessage', 'Your message');
     Array.from(document.querySelectorAll('.email-trigger')).forEach(function (el) {
+      if (el.hasAttribute('data-keep-label')) return;
       const label = t('emailBtn', 'Email');
       if (!el.querySelector('svg')) el.textContent = label;
       el.title = label;
