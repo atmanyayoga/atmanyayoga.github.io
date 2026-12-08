@@ -20,17 +20,17 @@
   }
 
   const PAGE_FOR = {
-    '.timeline': 'courses.html',
-    '.membership-fees-grid': 'membership.html',
-    '.session-player': 'virtual-session.html',
-    '#enquiryForm': 'contact.html',
-    '.resource-grid': 'resources.html',
-    '.gallery-grid': 'teacher.html',
-    '.teacher-grid': 'teacher.html'
+    '.timeline': '/courses',
+    '.membership-fees-grid': '/membership',
+    '.session-player': '/virtual-session',
+    '#enquiryForm': '/contact',
+    '.resource-grid': '/resources',
+    '.gallery-grid': '/teacher',
+    '.teacher-grid': '/teacher'
   };
 
   function pageName() {
-    return location.pathname.split('/').pop() || 'index.html';
+    return location.pathname.replace(/^\/|\/$/g, '') || 'index';
   }
 
   function scrollToTarget(selector) {
@@ -43,7 +43,7 @@
   }
 
   function goPage(page, selector) {
-    if (pageName() === page) {
+    if (pageName() === page.replace(/^\//, '')) {
       scrollToTarget(selector);
       return;
     }
@@ -169,39 +169,39 @@
   }
 
   const pageExtras = {
-    'index.html': [
+    'index': [
       { selector: '.practice-grid', key: 'tourPractice' },
       { selector: '.benefit-grid', key: 'tourBenefits' },
       { selector: '.testimonial-grid, .section--dark', key: 'tourCommunity' }
     ],
-    'courses.html': [
+    'courses': [
       { selector: '.timeline', key: 'tourSchedule' },
       { selector: '.faq-list', key: 'tourFaq' }
     ],
-    'membership.html': [
+    'membership': [
       { selector: '.membership-fees-grid', key: 'tourFees' },
       { selector: '.callout', key: 'tourPayment' }
     ],
-    'virtual-session.html': [
+    'virtual-session': [
       { selector: '.session-player', key: 'tourSession' },
       { selector: '.session-side', key: 'tourResources' }
     ],
-    'resources.html': [
+    'resources': [
       { selector: '.resource-grid', key: 'tourResources' },
       { selector: '.faq-list', key: 'tourFaq' }
     ],
-    'contact.html': [
+    'contact': [
       { selector: '#enquiryForm', key: 'tourForm' },
       { selector: '.faq-list', key: 'tourFaq' }
     ],
-    'teacher.html': [
+    'teacher': [
       { selector: '.teacher-grid', key: 'tourGallery' },
       { selector: '.gallery-grid', key: 'tourGallery' }
     ]
   };
 
   function getExtras() {
-    const page = (location.pathname.split('/').pop() || 'index.html');
+    const page = pageName();
     return pageExtras[page] || [{ selector: 'main .card, main section', key: 'tourFaq' }];
   }
 
@@ -263,10 +263,10 @@
   function intro() {
     showBubble(t('assistantIntro', "Namaste! I'm Haasanthi, your guide here."), [
       { label: t('navTour', 'Website tour'), handler: function () { startTour('full'); } },
-      { label: t('navClasses', 'Classes'), handler: function () { goPage('courses.html', '.timeline'); } },
-      { label: t('navFees', 'Fees & membership'), handler: function () { goPage('membership.html', '.membership-fees-grid'); } },
-      { label: t('navPractice', '5-minute practice'), handler: function () { goPage('virtual-session.html', '.session-player'); } },
-      { label: t('navContact', 'Contact & register'), handler: function () { goPage('contact.html', '#enquiryForm'); } },
+      { label: t('navClasses', 'Classes'), handler: function () { goPage('/courses', '.timeline'); } },
+      { label: t('navFees', 'Fees & membership'), handler: function () { goPage('/membership', '.membership-fees-grid'); } },
+      { label: t('navPractice', '5-minute practice'), handler: function () { goPage('/virtual-session', '.session-player'); } },
+      { label: t('navContact', 'Contact & register'), handler: function () { goPage('/contact', '#enquiryForm'); } },
       { label: t('assistantAsk', 'Ask Haasanthi'), handler: startChat },
       { label: t('tourLater', 'Maybe later'), handler: hideBubble }
     ], intro);

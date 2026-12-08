@@ -59,7 +59,7 @@
       if (button) button.disabled = true;
       try {
         await call('/api/' + (kind === 'signup' ? 'signup' : 'login'), { method: 'POST', body: body });
-        window.location.href = 'account.html' + (kind === 'signup' ? '?welcome=1' : '');
+        window.location.href = '/account' + (kind === 'signup' ? '?welcome=1' : '');
       } catch (error) {
         showMessage(message, error.message, true);
         if (button) button.disabled = false;
@@ -222,7 +222,7 @@
     const logout = document.getElementById('logoutBtn');
     if (logout) logout.addEventListener('click', async function () {
       try { await call('/api/logout', { method: 'POST' }); } catch (_) { /* ignore */ }
-      window.location.href = 'index.html';
+      window.location.href = '/';
     });
   }
 
