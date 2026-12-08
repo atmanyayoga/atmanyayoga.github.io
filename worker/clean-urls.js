@@ -22,6 +22,11 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    if (path === '/index' || path === '/index.html') {
+      url.pathname = '/';
+      return Response.redirect(url.toString(), 301);
+    }
+
     if (path.endsWith('.html')) {
       const base = path.slice(0, -5).replace(/^\//, '');
       if (PAGES.has(base)) {
