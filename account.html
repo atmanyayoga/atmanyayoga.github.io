@@ -34,7 +34,6 @@
         <a href="/virtual-session">5-Min Practice</a>
         <a href="/resources">Resources</a>
         <a href="/contact">Contact</a>
-        <a href="/signup">Sign Up</a>
         <a href="/account" class="active">My Account</a>
       </nav>
       <div class="lang-switch"><label class="sr-only" for="langSelect">Language</label><select id="langSelect" class="lang-select" aria-label="Select language"><option value="en">EN</option><option value="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</option><option value="fr">Fran&#231;ais</option></select></div>
@@ -55,12 +54,35 @@
         </div>
 
         <div id="memberSignedOut" class="card" hidden>
-          <h2>Sign in to view your account</h2>
-          <p>Create an account or sign in to keep your registration, payment details and class information together.</p>
-          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px;">
-            <a href="/signup" class="btn btn--primary">Sign up</a>
-            <a href="/login" class="btn btn--outline">Sign in</a>
-          </div>
+          <h2>Create your account</h2>
+          <p>Create an account to keep your profile, registration, payment details and class information together.</p>
+          <form id="signupForm" class="form-grid" style="margin-top: 16px;" novalidate>
+            <div class="field field--full">
+              <label for="suName">Full name <span class="required">*</span></label>
+              <input type="text" id="suName" name="name" autocomplete="name" required>
+            </div>
+            <div class="field field--full">
+              <label for="suEmail">Email <span class="required">*</span></label>
+              <input type="email" id="suEmail" name="email" autocomplete="email" required>
+            </div>
+            <div class="field field--full">
+              <label for="suPhone">Phone (optional)</label>
+              <input type="tel" id="suPhone" name="phone" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="suPassword">Password <span class="required">*</span></label>
+              <input type="password" id="suPassword" name="password" autocomplete="new-password" minlength="8" required>
+            </div>
+            <div class="field">
+              <label for="suConfirm">Confirm password <span class="required">*</span></label>
+              <input type="password" id="suConfirm" name="confirm" autocomplete="new-password" minlength="8" required>
+            </div>
+            <div class="field field--full">
+              <button type="submit" class="btn btn--primary btn--block">Create account</button>
+            </div>
+          </form>
+          <div id="signupMessage" class="form-confirm" role="status" aria-live="polite"></div>
+          <p style="margin-top: 18px; text-align: center;">Already have an account? <a href="/login">Sign in</a></p>
         </div>
 
         <div id="memberDashboard" hidden>
@@ -157,7 +179,6 @@
             <li><a href="/virtual-session">5-Min Practice</a></li>
             <li><a href="/resources">Resources</a></li>
             <li><a href="/contact">Contact</a></li>
-            <li><a href="/signup">Sign Up</a></li>
             <li><a href="/account">My Account</a></li>
           </ul>
         </div>
@@ -184,6 +205,6 @@
   <script src="js/assistant.js?v=11"></script>
   <script src="js/email-form.js?v=4"></script>
   <script src="js/main.js?v=14"></script>
-  <script src="js/members.js?v=2"></script>
+  <script src="js/members.js?v=3"></script>
 </body>
 </html>

@@ -226,7 +226,9 @@
     });
   }
 
-  if (page === 'signup') initAuth('signup');
-  else if (page === 'login') initAuth('login');
-  else if (page === 'account') initAccount();
+  if (page === 'login') initAuth('login');
+  else if (page === 'account') {
+    initAuth('signup');
+    initAccount();
+  }
 })();
