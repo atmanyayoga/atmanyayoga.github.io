@@ -886,3 +886,18 @@ html[data-theme="dark"] .site-footer { background: #2a1715; }
 .record-item span { font-size: .92rem; color: var(--text-muted); }
 .record-empty { color: var(--text-muted); font-style: italic; }
 .btn--small { padding: 6px 12px; font-size: .82rem; }
+
+/* New Year offer banner (Home page) */
+.offer-banner {
+  background: rgba(161,32,32,0.08);
+  border: 1px solid var(--gold);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin: 24px auto 0;
+  max-width: 1100px;
+}
+.offer-banner p { margin: 0; color: var(--text-muted); }
+.offer-banner strong { color: var(--heading); }
+
+/* Discounted price shown as the offer (old price struck through) */
+.price-discount { font-weight: 700; }
