@@ -953,6 +953,54 @@ html[data-theme="dark"] .site-footer { background: #2a1715; }
   .offer-banner__decor { display: none; }
 }
 
+/* Animated New Year offer callout (Membership page) */
+.offer-callout {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto 24px;
+  padding: 16px 24px;
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  overflow: hidden;
+  background: linear-gradient(110deg, #4a1412, #7a1616 50%, #4a1412);
+  background-size: 220% 100%;
+  border: 1px solid var(--gold);
+  box-shadow: 0 10px 30px rgba(74,20,18,0.18), inset 0 0 20px rgba(200,163,90,0.12);
+  animation: offer-callout-glow 3.2s ease-in-out infinite;
+}
+.offer-callout::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(200,163,90,0.28) 50%, transparent 70%);
+  background-size: 220% 100%;
+  animation: offer-callout-shimmer 3.2s ease-in-out infinite;
+}
+.offer-callout p {
+  position: relative; z-index: 1; margin: 0;
+  font-family: var(--serif); font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-weight: 600; color: #fffaf0;
+}
+.offer-callout strong { color: var(--gold); }
+.offer-callout__spark {
+  position: relative; z-index: 1; color: var(--gold); font-size: 1.1rem; font-style: normal;
+  animation: offer-callout-twinkle 1.8s ease-in-out infinite;
+}
+.offer-callout__spark:last-child { animation-delay: 0.9s; }
+@keyframes offer-callout-glow {
+  0%, 100% { box-shadow: 0 10px 30px rgba(74,20,18,0.18), inset 0 0 20px rgba(200,163,90,0.12); }
+  50%      { box-shadow: 0 12px 36px rgba(74,20,18,0.28), inset 0 0 30px rgba(200,163,90,0.28); }
+}
+@keyframes offer-callout-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+@keyframes offer-callout-twinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.9); }
+  50%      { opacity: 1; transform: scale(1.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .offer-callout, .offer-callout::after, .offer-callout__spark { animation: none; }
+}
+
 /* New Year greeting + cracker sparkles on page load */
 .newyear-sparkles { position: fixed; inset: 0; z-index: 9100; pointer-events: none; }
 .newyear-greeting {
