@@ -1,19 +1,12 @@
-// New Year offer: 10% off all class fees, valid 1 January - 31 January 2027.
-// While the offer period is active, price cells show the original price
-// struck through with the discounted (10% off) price as the offer.
+// New Year offer: 10% off all class fees.
+// Price cells show the original price struck through with the
+// discounted (10% off) price as the offer.
 (function () {
   'use strict';
 
-  var START = new Date(2027, 0, 1, 0, 0, 0);
-  var END = new Date(2027, 0, 31, 23, 59, 59);
   var RATE = 0.9; // 10% discount
   var CURRENCY_RE = /^\s*(\u20B9|\u20AC)\s*([\d,]+(?:\.\d+)?)\s*$/;
   var ANY_PRICE_RE = /^(\u20B9|\u20AC)\s*[\d,]+(\.\d+)?$/;
-
-  function isOfferPeriod() {
-    var now = new Date();
-    return now >= START && now <= END;
-  }
 
   function parsePrice(text) {
     var match = CURRENCY_RE.exec(text);
@@ -54,7 +47,6 @@
   }
 
   function apply() {
-    if (!isOfferPeriod()) return;
     var targets = collectTargets();
     for (var i = 0; i < targets.length; i++) {
       var el = targets[i];
