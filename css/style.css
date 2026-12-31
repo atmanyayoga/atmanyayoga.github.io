@@ -985,4 +985,21 @@ html[data-theme="dark"] .site-footer { background: #2a1715; }
 
 /* Discounted price shown as the offer (old price struck through) */
 .amount s { opacity: 0.6; font-weight: 500; }
-.price-discount { font-weight: 700; }
+.price-discount {
+  font-weight: 700;
+  background: linear-gradient(110deg,
+    var(--heading) 0%, var(--gold) 36%, #f7e3b5 50%, var(--gold) 64%, var(--heading) 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: price-wave 2.8s ease-in-out infinite;
+}
+@keyframes price-wave {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .price-discount { animation: none; }
+}
