@@ -889,7 +889,7 @@ html[data-theme="dark"] .site-footer { background: #2a1715; }
 
 /* New Year offer banner (Home page) */
 .offer-banner {
-  margin: 24px auto 0;
+  margin: 12px auto 32px;
   max-width: 1200px;
   padding: 3px;
   background: linear-gradient(120deg, var(--gold), rgba(200,163,90,0.25) 50%, var(--gold));
