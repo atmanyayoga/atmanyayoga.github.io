@@ -889,22 +889,99 @@ html[data-theme="dark"] .site-footer { background: #2a1715; }
 
 /* New Year offer banner (Home page) */
 .offer-banner {
-  background: linear-gradient(135deg, rgba(161,32,32,0.10), rgba(200,163,90,0.18));
-  border: 1px solid var(--gold);
-  border-radius: 18px;
-  padding: 28px 30px;
   margin: 24px auto 0;
-  max-width: 1100px;
-  text-align: center;
+  max-width: 1200px;
+  padding: 3px;
+  background: linear-gradient(120deg, var(--gold), rgba(200,163,90,0.25) 50%, var(--gold));
+  border-radius: 22px;
+  box-shadow: 0 18px 44px rgba(74,20,18,0.18);
+}
+.offer-banner__inner {
+  position: relative;
+  border-radius: 19px;
+  background: radial-gradient(900px 260px at 12% 0%, rgba(200,163,90,0.20), transparent 60%),
+              linear-gradient(125deg, #4a1412, #6b1f1a 55%, #4a1412);
+  padding: 34px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  overflow: hidden;
+}
+.offer-banner__inner::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(248,240,232,0.16) 1px, transparent 1px);
+  background-size: 18px 18px; opacity: 0.35;
+}
+.offer-banner__content { position: relative; z-index: 1; max-width: 720px; }
+.offer-banner__badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); border: 1px solid rgba(200,163,90,0.55);
+  border-radius: 999px; padding: 5px 14px; margin-bottom: 12px;
 }
 .offer-banner__title {
   font-family: var(--serif);
-  font-size: clamp(1.7rem, 3vw, 2.3rem);
-  color: var(--heading);
+  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+  line-height: 1.15;
+  color: #fffaf0;
   margin: 0 0 10px;
-  letter-spacing: 0.01em;
+  text-shadow: 0 2px 18px rgba(0,0,0,0.2);
 }
-.offer-banner p { margin: 0; color: var(--text-muted); font-size: 1rem; line-height: 1.7; }
+.offer-banner__text { margin: 0 0 18px; color: rgba(248,240,232,0.88); font-size: 1rem; line-height: 1.6; }
+.offer-banner__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.offer-banner__btn-outline { color: #fffaf0; border-color: rgba(246,239,227,0.45); }
+.offer-banner__btn-outline:hover { background: rgba(255,250,245,0.10); border-color: var(--gold); }
+.offer-banner__seal {
+  position: relative; z-index: 1; flex-shrink: 0;
+  width: 124px; height: 124px; border-radius: 50%;
+  border: 2px dashed rgba(200,163,90,0.85);
+  background: radial-gradient(circle, rgba(200,163,90,0.22), rgba(200,163,90,0.06));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; color: #fffaf0; transform: rotate(-8deg);
+  box-shadow: 0 0 0 6px rgba(200,163,90,0.10), inset 0 0 24px rgba(200,163,90,0.18);
+}
+.offer-banner__seal-top { font-family: var(--serif); font-size: 1.8rem; font-weight: 700; line-height: 1; color: var(--gold); }
+.offer-banner__seal-bottom { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; margin-top: 6px; }
+.offer-banner__decor { position: absolute; z-index: 1; color: rgba(200,163,90,0.45); font-style: normal; }
+.offer-banner__decor--one { top: 16px; right: 170px; font-size: 1.4rem; }
+.offer-banner__decor--two { bottom: 16px; right: 150px; font-size: 1rem; }
+@media (max-width: 760px) {
+  .offer-banner__inner { flex-direction: column; text-align: center; padding: 26px 22px; gap: 22px; }
+  .offer-banner__actions { justify-content: center; }
+  .offer-banner__seal { width: 104px; height: 104px; }
+  .offer-banner__decor { display: none; }
+}
+
+/* New Year greeting + cracker sparkles on page load */
+.newyear-sparkles { position: fixed; inset: 0; z-index: 9100; pointer-events: none; }
+.newyear-greeting {
+  position: fixed; top: 140px; left: 50%; z-index: 9200;
+  transform: translateX(-50%);
+  font-family: var(--serif); font-size: clamp(1.4rem, 3vw, 2.1rem); font-weight: 600;
+  color: #fffaf0; white-space: nowrap; pointer-events: none;
+  background: linear-gradient(120deg, #4a1412, #7a1616);
+  border: 1px solid var(--gold); border-radius: 999px;
+  padding: 12px 30px;
+  box-shadow: 0 12px 40px rgba(74,20,18,0.35), 0 0 0 4px rgba(200,163,90,0.15);
+  animation: newyear-greeting 3.2s ease forwards;
+}
+@keyframes newyear-greeting {
+  0%   { opacity: 0; transform: translate(-50%, -14px) scale(0.92); }
+  12%  { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  78%  { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -10px) scale(0.98); }
+}
+@media (max-width: 760px) {
+  .newyear-greeting { top: 120px; padding: 10px 18px; font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .newyear-greeting { animation: newyear-greeting-reduced 3.2s ease forwards; }
+  @keyframes newyear-greeting-reduced {
+    0%, 100% { opacity: 0; }
+    15%, 80% { opacity: 1; }
+  }
+}
 
 /* Discounted price shown as the offer (old price struck through) */
 .amount s { opacity: 0.6; font-weight: 500; }
