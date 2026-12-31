@@ -907,4 +907,5 @@ html[data-theme="dark"] .site-footer { background: #2a1715; }
 .offer-banner p { margin: 0; color: var(--text-muted); font-size: 1rem; line-height: 1.7; }
 
 /* Discounted price shown as the offer (old price struck through) */
+.amount s { opacity: 0.6; font-weight: 500; }
 .price-discount { font-weight: 700; }
