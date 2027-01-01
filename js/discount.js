@@ -20,10 +20,7 @@
   }
 
   function formatEUR(value) {
-    var s = value.toFixed(2);
-    if (s.indexOf('.') !== -1) {
-      s = s.replace(/0+$/, '').replace(/\.$/, '');
-    }
+    var s = String(Math.round(value));
     return '\u20AC' + s;
   }
 
